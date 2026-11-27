@@ -1,0 +1,46 @@
+[
+  {
+    "id": "IMG_4856.JPG",
+    "ocr_gt_text": "ร้านตัวอย่าง น้ำดื่ม 30.00 ขนม 25.00 ชิโทริ 19.00 รวม 74.00",
+    "ocr_pred_text": "ร้านตัวอย่าง น้ำดื่ม 30.00 ขนม 25.00 ชิโทริ 19.00 รวม 74.00",
+    "gt": {
+      "total": 74, "date": "2026-10-01", "store_name": "ร้านตัวอย่าง",
+      "store_type": "ร้านสะดวกซื้อ", "vat": 4.84, "bill_discount": 0,
+      "items": [
+        {"name": "น้ำดื่ม", "price": 30, "category": "เครื่องดื่ม"},
+        {"name": "ขนม", "price": 25, "category": "ขนม"},
+        {"name": "ชิโทริ", "price": 19, "category": "ขนม"}
+      ]
+    },
+    "pred": {
+      "total": 74, "date": "2026-10-01", "store_name": "ร้านตัวอย่าง",
+      "store_type": "ร้านสะดวกซื้อ", "vat": 4.84, "bill_discount": 0,
+      "items": [
+        {"name": "น้ำดื่ม", "price": 30, "category": "เครื่องดื่ม"},
+        {"name": "ขนม", "price": 25, "category": "ขนม"},
+        {"name": "ชิโทริ", "price": 19, "category": "ขนม"}
+      ]
+    }
+  },
+  {
+    "id": "SIM_wrong_date_cat",
+    "gt": {
+      "total": 74, "date": "2026-10-01", "store_name": "ร้านตัวอย่าง",
+      "store_type": "ร้านสะดวกซื้อ", "vat": 4.84, "bill_discount": 0,
+      "items": [
+        {"name": "น้ำดื่ม", "price": 30, "category": "เครื่องดื่ม"},
+        {"name": "ขนม", "price": 25, "category": "ขนม"},
+        {"name": "ชิโทริ", "price": 19, "category": "ขนม"}
+      ]
+    },
+    "pred": {
+      "total": 74, "date": "2026-10-07", "store_name": "ร้านตัวอย่าง",
+      "store_type": "ร้านสะดวกซื้อ", "vat": 4.84, "bill_discount": 0,
+      "items": [
+        {"name": "น้ำดื่ม", "price": 30, "category": "เครื่องดื่ม"},
+        {"name": "ขนม", "price": 25, "category": "ขนม"},
+        {"name": "ชิโทริ", "price": 19, "category": "ของใช้"}
+      ]
+    }
+  }
+]

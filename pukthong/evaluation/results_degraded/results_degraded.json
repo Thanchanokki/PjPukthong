@@ -1,0 +1,596 @@
+[
+ {
+  "id": "IMG_4856_00_normal.jpg",
+  "condition": "ปกติ",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_01_res1600.jpg",
+  "condition": "ความละเอียดต่ำ",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_02_res1000.jpg",
+  "condition": "ความละเอียดต่ำ",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": null,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_03_res700.jpg",
+  "condition": "ความละเอียดต่ำ",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": null,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_04_blur_light.jpg",
+  "condition": "เบลอ",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": null,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_05_blur_heavy.jpg",
+  "condition": "เบลอ",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": null,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "other"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_06_rotate10.jpg",
+  "condition": "เอียง",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": null,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_07_rotate25.jpg",
+  "condition": "เอียง",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": null,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_08_dark.jpg",
+  "condition": "มืด",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": null,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_09_lowcontrast.jpg",
+  "condition": "คอนทราสต์ต่ำ",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ },
+ {
+  "id": "IMG_4856_10_jpeg_q10.jpg",
+  "condition": "บีบอัด",
+  "gt": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015)",
+   "store_type": "convenience",
+   "vat": 4.84,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  },
+  "pred": {
+   "total": 74.0,
+   "date": "2026-10-18",
+   "store_name": "7-Eleven",
+   "store_type": "convenience",
+   "vat": null,
+   "bill_discount": "",
+   "items": [
+    {
+     "name": "",
+     "price": 30.0,
+     "category": "drinks"
+    },
+    {
+     "name": "",
+     "price": 25.0,
+     "category": "food"
+    },
+    {
+     "name": "",
+     "price": 19.0,
+     "category": "food"
+    }
+   ]
+  }
+ }
+]

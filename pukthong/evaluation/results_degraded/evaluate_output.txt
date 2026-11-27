@@ -1,0 +1,50 @@
+น้ำหนัก Score = 0.625·S2 + 0.375·S3   (S3 mode: matched)
+
+ผลรายใบ
+  id                       S1     S2     S3  Score      H  exact  items(gt/pred/match)
+  IMG_4856_00_normal.jpg      -   85.7  100.0   91.1   92.3    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name
+  IMG_4856_01_res1600.jpg      -   85.7  100.0   91.1   92.3    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name
+  IMG_4856_02_res1000.jpg      -   71.4  100.0   82.1   83.3    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name, vat
+  IMG_4856_03_res700.jpg      -   71.4   59.5   66.9   64.9    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name, vat
+  IMG_4856_04_blur_light.jpg      -   71.4   59.5   66.9   64.9    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name, vat
+  IMG_4856_05_blur_heavy.jpg      -   71.4   59.5   66.9   64.9    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name, vat
+  IMG_4856_06_rotate10.jpg      -   71.4  100.0   82.1   83.3    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name, vat
+  IMG_4856_07_rotate25.jpg      -   71.4   59.5   66.9   64.9    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name, vat
+  IMG_4856_08_dark.jpg      -   71.4  100.0   82.1   83.3    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name, vat
+  IMG_4856_09_lowcontrast.jpg      -   85.7  100.0   91.1   92.3    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name
+  IMG_4856_10_jpeg_q10.jpg      -   71.4  100.0   82.1   83.3    ✗    3/3/3
+                       ฟิลด์ที่ผิด: store_name, vat
+
+สรุปทั้งชุด
+  S1 (OCR)   (ไม่มีข้อมูล)
+  S2         mean   75.3   SD   6.7   95% CI [70.8, 79.8]   n=11
+  S3         mean   85.3   SD  20.5   95% CI [71.5, 99.0]   n=11
+  Score      mean   79.0   SD  10.3   95% CI [72.1, 86.0]   n=11
+  Harmonic   mean   79.1   SD  11.8   95% CI [71.1, 87.0]   n=11
+  Exact Match: 0/11 ใบ (0.0%)
+
+ความแม่นยำรายฟิลด์ (ค่าเฉลี่ย)
+  total           100.0
+  date            100.0
+  store_name        0.0
+  store_type      100.0
+  vat              27.3
+  bill_discount   100.0
+  items           100.0
+
+Sensitivity Analysis (Score เฉลี่ย)
+  0.625 : 0.375     79.0   (ต่างจากหลัก +0.0)
+  0.500 : 0.500     80.3   (ต่างจากหลัก +1.2)
+  0.750 : 0.250     77.8   (ต่างจากหลัก -1.2)
+
+บันทึก CSV: /Users/macbookpro/Desktop/PK/PjPukthong/pukthong/evaluation/results_degraded/per_receipt_eval.csv

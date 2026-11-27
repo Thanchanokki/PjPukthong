@@ -1,0 +1,12 @@
+﻿file,merchant_type,condition,merchant,date,total,vat,items,bill_discounts,item_categories,note
+IMG_4856_00_normal.jpg,convenience,ปกติ,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: ต้นฉบับ ปรับด้านยาวเป็น 2400 px
+IMG_4856_01_res1600.jpg,convenience,ความละเอียดต่ำ,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: ด้านยาว 1600 px
+IMG_4856_02_res1000.jpg,convenience,ความละเอียดต่ำ,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: ด้านยาว 1000 px
+IMG_4856_03_res700.jpg,convenience,ความละเอียดต่ำ,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: ด้านยาว 700 px
+IMG_4856_04_blur_light.jpg,convenience,เบลอ,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: Gaussian blur รัศมี 2 px
+IMG_4856_05_blur_heavy.jpg,convenience,เบลอ,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: Gaussian blur รัศมี 4 px
+IMG_4856_06_rotate10.jpg,convenience,เอียง,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: หมุน 10 องศา
+IMG_4856_07_rotate25.jpg,convenience,เอียง,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: หมุน 25 องศา
+IMG_4856_08_dark.jpg,convenience,มืด,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: ความสว่าง 40%
+IMG_4856_09_lowcontrast.jpg,convenience,คอนทราสต์ต่ำ,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: คอนทราสต์ 40%
+IMG_4856_10_jpeg_q10.jpg,convenience,บีบอัด,7-Eleven ตลาดบัวทิพย์ (กังสดาล) (17015),2026-10-18,74.00,4.84,30.00|25.00|19.00,,drinks|food|food,ภาพเสื่อมจาก IMG_4856.JPG: JPEG คุณภาพ 10
