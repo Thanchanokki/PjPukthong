@@ -8,7 +8,14 @@
  * index ที่ใช้กรองข้อมูลรายคนต้องมี userId นำหน้าเสมอ เพราะทุก query มี userId
  * เป็นเงื่อนไขแรกหลังบังคับล็อกอิน
  */
-import { budgets, categories, receipts, transactions, users } from "./client.js";
+import {
+  budgets,
+  categories,
+  emailOtps,
+  receipts,
+  transactions,
+  users,
+} from "./client.js";
 
 export async function ensureIndexes(): Promise<void> {
   // ฐานข้อมูลที่สร้างก่อนมีระบบล็อกอินยังค้าง unique index บน fileHash เดี่ยวอยู่
@@ -30,6 +37,16 @@ export async function ensureIndexes(): Promise<void> {
   );
 
   await users.createIndex({ email: 1 }, { unique: true, name: "users_email_uq" });
+  // OTP หนึ่งตัวต่ออีเมลต่อจุดประสงค์ — upsert ใน otp.service พึ่ง index นี้กันแถวซ้ำ
+  await emailOtps.createIndex(
+    { email: 1, purpose: 1 },
+    { unique: true, name: "email_otps_email_purpose_uq" },
+  );
+  // ลบแถวที่เลย purgeAt — ความหมดอายุของรหัสเองดูที่ expiresAt ใน otp.service ไม่ใช่ที่นี่
+  await emailOtps.createIndex(
+    { purgeAt: 1 },
+    { expireAfterSeconds: 0, name: "email_otps_purge_ttl" },
+  );
   await receipts.createIndex(
     { userId: 1, fileHash: 1 },
     { unique: true, name: "receipts_user_file_hash_uq" },

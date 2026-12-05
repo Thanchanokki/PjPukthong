@@ -435,18 +435,42 @@ export async function fetchMonthly(
 
 // ---------------------------------------------------------------- auth
 
+/** โดเมนอีเมลนักศึกษาที่ backend เปิดให้สมัคร — ใช้แสดงคำแนะนำเท่านั้น backend เป็นคนตัดสินจริง */
+export const STUDENT_EMAIL_DOMAIN = "kkumail.com";
+
+const postJson = (path: string, body: unknown) =>
+  fetch(`${API_BASE}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+/** ขั้นแรกของการสมัคร — ส่งรหัส OTP ไปที่อีเมล */
+export async function requestRegisterOtp(email: string): Promise<void> {
+  await handle(await postJson("/api/auth/register/otp", { email }));
+}
+
 export async function registerAccount(
   name: string,
   email: string,
   password: string,
+  otp: string,
 ): Promise<AuthResult> {
-  return handle(
-    await fetch(`${API_BASE}/api/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password }),
-    }),
-  );
+  return handle(await postJson("/api/auth/register", { name, email, password, otp }));
+}
+
+/** ลืมรหัสผ่าน — backend ตอบสำเร็จเสมอ ไม่บอกว่ามีบัญชีนี้หรือไม่ */
+export async function requestPasswordReset(email: string): Promise<void> {
+  await handle(await postJson("/api/auth/password/forgot", { email }));
+}
+
+/** ตั้งรหัสผ่านใหม่ด้วย OTP — สำเร็จแล้วได้ token กลับมา (ล็อกอินให้เลย) */
+export async function resetPassword(
+  email: string,
+  otp: string,
+  password: string,
+): Promise<AuthResult> {
+  return handle(await postJson("/api/auth/password/reset", { email, otp, password }));
 }
 
 export async function loginAccount(

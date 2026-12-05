@@ -9,24 +9,47 @@ import { randomUUID } from "node:crypto";
 import { users } from "../../db/client.js";
 import type { UserDoc } from "../../db/models.js";
 import { httpError } from "../../shared/errors.js";
-import type { LoginInput, RegisterInput, UpdateProfileInput } from "./auth.schema.js";
+import {
+  type LoginInput,
+  type RegisterInput,
+  type ResetPasswordInput,
+  type UpdateProfileInput,
+  allowedEmailMessage,
+  isAllowedEmail,
+} from "./auth.schema.js";
 import { hashPassword, signToken, verifyPassword } from "./auth.security.js";
 import { loadAvatar, saveAvatar } from "./avatar.storage.js";
+import { consumeOtp, sendOtp } from "./otp.service.js";
 
 /** MongoDB คืนรหัสนี้เมื่อค่าชน unique index */
 const DUPLICATE_KEY = 11000;
+
+/**
+ * ขั้นแรกของการสมัคร: ส่ง OTP ไปที่อีเมล
+ *
+ * บอกตรงๆ ว่าอีเมลถูกใช้แล้ว (เหมือนที่ register เคยบอกอยู่) ไม่งั้นคนที่มีบัญชีแล้ว
+ * จะรอรหัสที่สมัครไม่ได้อยู่ฟรีๆ — ทางที่ถูกของเขาคือ "ลืมรหัสผ่าน"
+ */
+export async function requestRegisterOtp(email: string): Promise<void> {
+  if (await users.findOne({ email })) {
+    throw httpError(409, "อีเมลนี้ถูกใช้ไปแล้ว หากลืมรหัสผ่านให้กด \"ลืมรหัสผ่าน\" ที่หน้าเข้าสู่ระบบ");
+  }
+  await sendOtp(email, "register");
+}
 
 /**
  * สมัครสมาชิก — สำเร็จแล้วคืน token มาเลย ไม่ต้องให้ผู้ใช้กรอกรหัสผ่านซ้ำเพื่อล็อกอิน
  * (ของเดิมคืนแค่ข้อมูล user จึงต้องล็อกอินอีกรอบ)
  */
 export async function register(input: RegisterInput) {
-  const { name, email, password } = input;
+  const { name, email, password, otp } = input;
 
   // เช็คก่อนเพื่อให้ได้ข้อความไทยที่ตรงประเด็น ส่วน unique index ด้านล่างคือกันซ้ำจริง
+  // และเช็คก่อนใช้ OTP — ไม่ให้รหัสถูกเผาทิ้งทั้งที่สมัครไม่ได้อยู่แล้ว
   if (await users.findOne({ email })) {
     throw httpError(409, "อีเมลนี้ถูกใช้ไปแล้ว");
   }
+  await consumeOtp(email, "register", otp);
 
   const now = new Date();
   const doc: UserDoc = {
@@ -68,6 +91,33 @@ export async function login(input: LoginInput) {
   return { token: signToken(user._id), user };
 }
 
+/**
+ * ลืมรหัสผ่าน: ส่ง OTP ถ้ามีบัญชีนี้ — ผลลัพธ์ที่ผู้เรียกเห็นต้องเหมือนกันทุกกรณี
+ * จึงไม่ await การส่งเมล (เวลาตอบกลับจะได้ไม่ฟ้องว่ามีบัญชี) และกลืน error ทิ้งหลัง log
+ */
+export function requestPasswordReset(email: string, log: (err: unknown) => void): void {
+  void (async () => {
+    if (!(await users.findOne({ email }))) return;
+    await sendOtp(email, "reset", { quiet: true });
+  })().catch(log);
+}
+
+/** ตั้งรหัสผ่านใหม่ด้วย OTP — สำเร็จแล้วล็อกอินให้เลย */
+export async function resetPassword(input: ResetPasswordInput) {
+  const { email, otp, password } = input;
+  // ไม่มีบัญชี = ไม่มีแถว OTP อยู่แล้ว consumeOtp จะตอบ "รหัสหมดอายุ" เหมือนกรณีอื่น
+  await consumeOtp(email, "reset", otp);
+
+  const user = await users.findOneAndUpdate(
+    { email },
+    { $set: { passwordHash: await hashPassword(password), updatedAt: new Date() } },
+    { returnDocument: "after" },
+  );
+  if (!user) throw httpError(400, "รหัสยืนยันหมดอายุหรือใส่ผิดเกินจำนวนครั้ง กรุณาขอรหัสใหม่");
+
+  return { token: signToken(user._id), user };
+}
+
 export async function getById(userId: string): Promise<UserDoc> {
   const user = await users.findOne({ _id: userId });
   // token ยังไม่หมดอายุ แต่บัญชีถูกลบไปแล้ว
@@ -83,7 +133,13 @@ export async function updateProfile(
   const changes: Partial<UserDoc> = {};
   if (input.name !== undefined) changes.name = input.name;
   if (input.email !== undefined) {
-    // อีเมลเดิมของตัวเองไม่นับว่าซ้ำ — ฟอร์มส่งอีเมลมาทุกครั้งแม้ไม่ได้แก้
+    // ฟอร์มส่งอีเมลมาทุกครั้งแม้ไม่ได้แก้ — บัญชีเก่าที่ไม่ใช่ kkumail ต้องแก้ชื่อได้ต่อ
+    // จึงบังคับโดเมนเฉพาะตอนเปลี่ยนเป็นอีเมลใหม่
+    const current = await getById(userId);
+    if (input.email !== current.email && !isAllowedEmail(input.email)) {
+      throw httpError(400, allowedEmailMessage());
+    }
+    // อีเมลเดิมของตัวเองไม่นับว่าซ้ำ
     if (await users.findOne({ email: input.email, _id: { $ne: userId } })) {
       throw httpError(409, "อีเมลนี้ถูกใช้แล้ว");
     }

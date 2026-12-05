@@ -20,6 +20,7 @@ import categoriesController from "./modules/categories/categories.controller.js"
 import receiptsController from "./modules/receipts/receipts.controller.js";
 import transactionsController from "./modules/transactions/transactions.controller.js";
 import { HttpError } from "./shared/errors.js";
+import { mailConfigured } from "./shared/mailer.js";
 
 /** route รูปรับ token ทาง ?token= (ดู auth.security) — ห้ามให้ค่าจริงติดลง log ไม่งั้นคนอ่าน log สวมรอยผู้ใช้ได้ */
 const maskToken = (url: string) => url.replace(/([?&]token=)[^&]*/g, "$1***");
@@ -111,6 +112,8 @@ export async function buildApp(): Promise<FastifyInstance> {
     vision_model: settings.kkuVisionModel,
     ai_configured: Boolean(settings.kkuApiKey),
     ocr_configured: Boolean(settings.typhoonOcrApiKey),
+    // false = OTP ไม่ได้ส่งเมลจริง แต่ไปโผล่ใน log ของ backend แทน
+    mail_configured: mailConfigured(),
   }));
 
   return app;

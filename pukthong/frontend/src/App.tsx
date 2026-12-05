@@ -10,6 +10,7 @@ import ScanPage from "./pages/ScanPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import DashboardPage from "./pages/DashboardPage";
 import HomePage from "./pages/HomePage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import LoginPage from "./pages/LoginPage";
 import ManualPage from "./pages/ManualPage";
 import MonthlyPage from "./pages/MonthlyPage";
@@ -103,6 +104,14 @@ export default function App() {
         element={
           <RedirectIfAuthed>
             <RegisterPage />
+          </RedirectIfAuthed>
+        }
+      />
+      <Route
+        path="/forgot-password"
+        element={
+          <RedirectIfAuthed>
+            <ForgotPasswordPage />
           </RedirectIfAuthed>
         }
       />

@@ -43,6 +43,35 @@ export interface UserDoc {
   updatedAt: Date;
 }
 
+/** ใช้ OTP ทำอะไร — แยกกันเพื่อไม่ให้รหัสสมัครเอาไปรีเซ็ตรหัสผ่านได้ */
+export type OtpPurpose = "register" | "reset";
+
+/**
+ * รหัส OTP ที่ส่งทางอีเมล — หนึ่งอีเมลมีรหัสที่ใช้ได้แค่ตัวเดียวต่อ purpose
+ * (ขอใหม่ = เขียนทับตัวเก่า) และ TTL index ลบทิ้งเองเมื่อหมดอายุ
+ *
+ * เก็บแค่ hash ของรหัส — คนที่อ่านฐานข้อมูลได้ต้องไม่เอารหัสไปใช้ได้ทันที
+ */
+export interface EmailOtpDoc {
+  _id: string;
+  email: string;
+  purpose: OtpPurpose;
+  codeHash: string;
+  /** ใส่ผิดไปแล้วกี่ครั้ง — ครบเพดานแล้วรหัสนี้ใช้ไม่ได้อีก ต้องขอใหม่ */
+  attempts: number;
+  /** ส่งไปแล้วกี่ครั้งในวันนี้ (เวลาไทย) — กันคนยิงขอรหัสรัวๆ ใส่กล่องเมลคนอื่น */
+  sendCount: number;
+  sendDay: string;
+  lastSentAt: Date;
+  /** หลังเวลานี้รหัสใช้ไม่ได้ (10 นาทีหลังส่ง) */
+  expiresAt: Date;
+  /**
+   * TTL index ลบแถวทิ้งตอนนี้ — ช้ากว่า expiresAt มาก เพื่อให้ตัวนับ sendCount
+   * ยังอยู่ครบวัน ถ้าลบตอนรหัสหมดอายุ คนยิงขอรหัสจะรอ 10 นาทีแล้วเริ่มนับใหม่ได้
+   */
+  purgeAt: Date;
+}
+
 export interface ReceiptDoc {
   _id: string;
   /** เจ้าของ = UserDoc._id — ทุก query ต้องกรองด้วยฟิลด์นี้ ไม่งั้นข้อมูลข้ามคน */
