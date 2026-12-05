@@ -8,12 +8,28 @@ import type { FastifyInstance } from "fastify";
 import { httpError } from "../../shared/errors.js";
 import { readImageUpload } from "../../shared/upload.js";
 import { zodMessage } from "../../shared/zod.js";
-import { loginSchema, registerSchema, updateProfileSchema } from "./auth.schema.js";
+import {
+  forgotPasswordSchema,
+  loginSchema,
+  registerOtpSchema,
+  registerSchema,
+  resetPasswordSchema,
+  updateProfileSchema,
+} from "./auth.schema.js";
 import { requireAuth, requireAuthAllowQueryToken } from "./auth.security.js";
 import { userOut } from "./auth.serializer.js";
 import * as service from "./auth.service.js";
 
 export default async function authController(app: FastifyInstance) {
+  /** ขั้นแรกของการสมัคร — ส่ง OTP ไปที่อีเมลนักศึกษา */
+  app.post("/api/auth/register/otp", async (req) => {
+    const parsed = registerOtpSchema.safeParse(req.body ?? {});
+    if (!parsed.success) throw httpError(422, zodMessage(parsed.error));
+
+    await service.requestRegisterOtp(parsed.data.email);
+    return { ok: true };
+  });
+
   app.post("/api/auth/register", async (req, reply) => {
     const parsed = registerSchema.safeParse(req.body ?? {});
     if (!parsed.success) throw httpError(422, zodMessage(parsed.error));
@@ -27,6 +43,25 @@ export default async function authController(app: FastifyInstance) {
     if (!parsed.success) throw httpError(422, zodMessage(parsed.error));
 
     const { token, user } = await service.login(parsed.data);
+    return { token, user: userOut(user, token) };
+  });
+
+  /** ลืมรหัสผ่าน — ตอบเหมือนกันเสมอ ไม่ว่าจะมีบัญชีนี้หรือไม่ */
+  app.post("/api/auth/password/forgot", async (req) => {
+    const parsed = forgotPasswordSchema.safeParse(req.body ?? {});
+    if (!parsed.success) throw httpError(422, zodMessage(parsed.error));
+
+    service.requestPasswordReset(parsed.data.email, (err) =>
+      req.log.error({ err }, "ส่ง OTP รีเซ็ตรหัสผ่านไม่สำเร็จ"),
+    );
+    return { ok: true };
+  });
+
+  app.post("/api/auth/password/reset", async (req) => {
+    const parsed = resetPasswordSchema.safeParse(req.body ?? {});
+    if (!parsed.success) throw httpError(422, zodMessage(parsed.error));
+
+    const { token, user } = await service.resetPassword(parsed.data);
     return { token, user: userOut(user, token) };
   });
 

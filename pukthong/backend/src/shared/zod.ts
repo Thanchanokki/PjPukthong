@@ -96,6 +96,14 @@ export const emailField = z.preprocess(
   z.string({ required_error: "ต้องระบุอีเมล" }).email("รูปแบบอีเมลไม่ถูกต้อง"),
 );
 
+/** รหัส OTP 6 หลัก — ตัดช่องว่างที่ติดมาตอนคัดลอกจากเมล */
+export const otpField = z.preprocess(
+  (v) => (typeof v === "string" ? v.replace(/\s+/g, "") : v),
+  z
+    .string({ required_error: "ต้องระบุรหัสยืนยัน" })
+    .regex(/^\d{6}$/, "รหัสยืนยันต้องเป็นตัวเลข 6 หลัก"),
+);
+
 /** รวม error ของ zod เป็นข้อความไทยบรรทัดเดียว ให้ frontend อ่าน body.detail ได้เหมือนเดิม */
 export function zodMessage(err: z.ZodError): string {
   return err.issues

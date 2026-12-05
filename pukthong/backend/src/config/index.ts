@@ -51,6 +51,23 @@ export const settings = {
   // Auth (JWT)
   jwtSecret: str("JWT_SECRET", ""),
   jwtExpiresIn: str("JWT_EXPIRES_IN", "7d"),
+  /**
+   * โดเมนอีเมลที่สมัครได้ (คั่นด้วย ,) — กลุ่มเป้าหมายคือนักศึกษา มข.
+   * อยากเปิดให้บุคลากรด้วยก็เติม kku.ac.th ใน .env ไม่ต้องแก้โค้ด
+   * ใช้ตอนสมัครและตอนเปลี่ยนอีเมลเท่านั้น — บัญชีเก่าที่ใช้โดเมนอื่นยังล็อกอินได้ตามเดิม
+   */
+  allowedEmailDomains: str("ALLOWED_EMAIL_DOMAINS", "kkumail.com")
+    .split(",")
+    .map((d) => d.trim().toLowerCase().replace(/^@/, ""))
+    .filter(Boolean),
+
+  // ส่งอีเมล (OTP) — SMTP_HOST ว่าง = ไม่ส่งจริง แค่พิมพ์รหัสลง log ของ backend ไว้ทดสอบ
+  smtpHost: str("SMTP_HOST", ""),
+  smtpPort: int("SMTP_PORT", 465),
+  smtpUser: str("SMTP_USER", ""),
+  smtpPass: str("SMTP_PASS", ""),
+  /** ชื่อ+ที่อยู่ผู้ส่งที่ผู้รับเห็น — ว่างไว้ใช้ SMTP_USER */
+  mailFrom: str("MAIL_FROM", ""),
 
   // App
   maxImageLongEdge: int("MAX_IMAGE_LONG_EDGE", 2000),

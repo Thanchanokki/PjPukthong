@@ -29,6 +29,7 @@ import {
   getToken,
   loginAccount,
   registerAccount,
+  resetPassword as resetPasswordRequest,
   setToken,
   updateProfile as updateProfileRequest,
   uploadAvatar as uploadAvatarRequest,
@@ -40,7 +41,9 @@ type AuthValue = {
   /** true = ยังเช็ค token เดิมไม่เสร็จ ห้ามเพิ่งเด้งไปหน้า login */
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string) => Promise<void>;
+  register: (name: string, email: string, password: string, otp: string) => Promise<void>;
+  /** ตั้งรหัสผ่านใหม่ด้วย OTP แล้วล็อกอินให้เลย */
+  resetPassword: (email: string, otp: string, password: string) => Promise<void>;
   logout: () => void;
   /**
    * แก้ชื่อ/อีเมล — เรียก backend จริง (PATCH /api/auth/me) แล้วเขียนผลลัพธ์ทับ
@@ -148,8 +151,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // token ถูกทิ้งไปแล้ว (เช่นโดน 401) ก็ไม่ต้องรออะไรอีก
       isLoading: isLoading && Boolean(token),
       login: async (email, password) => apply(await loginAccount(email, password)),
-      register: async (name, email, password) =>
-        apply(await registerAccount(name, email, password)),
+      register: async (name, email, password, otp) =>
+        apply(await registerAccount(name, email, password, otp)),
+      resetPassword: async (email, otp, password) =>
+        apply(await resetPasswordRequest(email, otp, password)),
       logout: signOut,
       updateProfile: saveProfile,
       uploadAvatar: saveAvatar,
