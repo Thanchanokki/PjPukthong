@@ -14,8 +14,12 @@ import { TermsPrivacyModal, type TermsSection } from "../components/TermsPrivacy
 import { STUDENT_EMAIL_DOMAIN, requestRegisterOtp } from "../api";
 import { useAuth } from "../auth";
 
-/** วว/ดด/ปปปป — ปีเป็น พ.ศ. ก็ได้ ยังไม่ validate ว่าเป็นวันที่จริง เพราะยังไม่ส่งไปไหน */
-const BIRTHDATE_PATTERN = "^\\d{2}/\\d{2}/\\d{4}$";
+/** วันนี้ตามเวลาเครื่อง (YYYY-MM-DD) — ไม่ใช้ toISOString เพราะเป็น UTC ช่วงเช้าจะได้วันเมื่อวาน */
+function todayLocal(): string {
+  const d = new Date();
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -26,7 +30,7 @@ export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   /**
-   * วันเกิด — เก็บไว้ในฟอร์มเฉยๆ ก่อน
+   * วันเกิด (YYYY-MM-DD จาก <input type="date">) — เก็บไว้ในฟอร์มเฉยๆ ก่อน
    * ⚠️ ยังไม่ส่งไป backend: ตาราง users และ /api/auth/register ยังไม่มีคอลัมน์นี้
    * ตอนต่อจริง ต้องเพิ่ม birthdate ใน payload ของ registerAccount() ใน api.ts ด้วย
    */
@@ -154,15 +158,20 @@ export default function RegisterPage() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+        {/*
+          type="date" = มือถือเปิดตัวเลือกวันของเครื่องให้เอง (Android เป็นปฏิทิน, iPhone เป็นวงล้อ)
+          และแสดงปี พ.ศ. ถ้าเครื่องตั้งปฏิทินพุทธไว้ ค่าที่ได้เป็น YYYY-MM-DD (ค.ศ.) เสมอ
+          min-h กันช่องยุบบน iOS ตอนยังไม่เลือกวัน (iOS ไม่แสดง placeholder ให้ช่องวันที่)
+        */}
         <AuthField
           label="วันเดือนปีเกิด"
-          inputMode="numeric"
+          type="date"
           required
-          pattern={BIRTHDATE_PATTERN}
-          title="กรอกรูปแบบ วว/ดด/ปปปป"
-          placeholder="วว/ดด/ปปปป"
+          min="1900-01-01"
+          max={todayLocal()}
           value={birthdate}
           onChange={(e) => setBirthdate(e.target.value)}
+          className="min-h-[42px] appearance-none text-left [&::-webkit-date-and-time-value]:text-left"
         />
         <AuthField
           label="รหัสผ่าน"
