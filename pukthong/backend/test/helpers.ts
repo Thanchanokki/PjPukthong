@@ -18,6 +18,7 @@ const MONGO_VERSION = "8.0.4";
 
 export interface TestApp {
   app: FastifyInstance;
+  settings: typeof import("../src/config/index.js").settings;
   db: typeof import("../src/db/client.js");
   close: () => Promise<void>;
 }
@@ -35,6 +36,9 @@ export async function startTestApp(): Promise<TestApp> {
     KKU_API_KEY: "",
     TYPHOON_OCR_API_KEY: "",
     SMTP_HOST: "",
+    // 0 = ไม่จำกัด — ข้อที่ทดสอบโควตาตั้งค่าเองใน settings
+    DAILY_SCAN_LIMIT: "0",
+    DAILY_AI_LIMIT: "0",
   });
 
   const { settings } = await import("../src/config/index.js");
@@ -58,6 +62,7 @@ export async function startTestApp(): Promise<TestApp> {
 
   return {
     app,
+    settings,
     db,
     close: async () => {
       await app.close();
@@ -69,3 +74,23 @@ export async function startTestApp(): Promise<TestApp> {
 }
 
 export const bearer = (token: string) => ({ authorization: `Bearer ${token}` });
+
+type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+
+/** ผู้ใช้ที่ล็อกอินแล้ว — call() แนบ token ให้ทุกครั้ง */
+export async function newUser(t: TestApp, name: string) {
+  const res = await t.app.inject({
+    method: "POST",
+    url: "/api/auth/register",
+    payload: { name, email: `${name}@example.com`, password: "testpass123" },
+  });
+  if (res.statusCode !== 201) throw new Error(`สร้างผู้ใช้ทดสอบไม่ได้: ${res.body}`);
+  const { token, user } = res.json();
+  return {
+    id: user.id as string,
+    token: token as string,
+    call: (method: Method, url: string, payload?: object) =>
+      t.app.inject({ method, url, headers: bearer(token), ...(payload ? { payload } : {}) }),
+  };
+}
+export type TestUser = Awaited<ReturnType<typeof newUser>>;
