@@ -8,7 +8,6 @@ import {
   AuthShell,
   AuthSubmit,
 } from "../components/AuthShell";
-import { STUDENT_EMAIL_DOMAIN } from "../api";
 import { useAuth } from "../auth";
 
 export default function LoginPage() {
@@ -55,7 +54,7 @@ export default function LoginPage() {
           type="email"
           autoComplete="email"
           required
-          placeholder={`yourname@${STUDENT_EMAIL_DOMAIN}`}
+          placeholder="yourname@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -88,9 +87,9 @@ export default function LoginPage() {
         {showEmailHelp && (
           // ไม่มีระบบค้นหาอีเมลจากชื่อโดยตั้งใจ — ถ้ามี คนนอกจะไล่เช็คได้ว่าใครมีบัญชีบ้าง
           <div className="rounded-lg border border-kraft bg-white px-3 py-2.5 text-xs leading-relaxed text-ink/70">
-            บัญชีสมัครด้วย<b>อีเมลนักศึกษา @{STUDENT_EMAIL_DOMAIN}</b> ของคุณ
+            บัญชีของคุณใช้<b>อีเมลที่กรอกตอนสมัคร</b>
             <br />
-            ถ้ายังไม่แน่ใจ ลองค้นคำว่า <b>Pukthong</b> ในกล่องจดหมาย {STUDENT_EMAIL_DOMAIN}{" "}
+            ถ้ายังไม่แน่ใจ ลองค้นคำว่า <b>Pukthong</b> ในกล่องจดหมายของแต่ละอีเมลที่คุณมี
             จะเจอเมลรหัสยืนยันตอนสมัคร
           </div>
         )}

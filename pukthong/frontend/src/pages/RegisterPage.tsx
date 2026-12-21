@@ -9,9 +9,7 @@ import {
   AuthShell,
   AuthSubmit,
 } from "../components/AuthShell";
-import { OtpField, RESEND_COOLDOWN_S, ResendOtp, useCountdown } from "../components/OtpField";
 import { TermsPrivacyModal, type TermsSection } from "../components/TermsPrivacyModal";
-import { STUDENT_EMAIL_DOMAIN, requestRegisterOtp } from "../api";
 import { useAuth } from "../auth";
 
 /** วันนี้ตามเวลาเครื่อง (YYYY-MM-DD) — ไม่ใช้ toISOString เพราะเป็น UTC ช่วงเช้าจะได้วันเมื่อวาน */
@@ -42,19 +40,6 @@ export default function RegisterPage() {
   const [termsOpen, setTermsOpen] = useState<TermsSection | null>(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  /**
-   * สมัคร 2 ขั้น: กรอกฟอร์ม → ได้รหัสทางอีเมล → กรอกรหัสแล้วค่อยสร้างบัญชีจริง
-   * ข้อมูลในฟอร์มอยู่ใน state ของหน้านี้ กด "แก้ไขข้อมูล" กลับมาแล้วไม่หาย
-   */
-  const [step, setStep] = useState<"form" | "otp">("form");
-  const [otp, setOtp] = useState("");
-  const [resendIn, setResendIn] = useCountdown();
-
-  async function sendCode() {
-    await requestRegisterOtp(email);
-    setResendIn(RESEND_COOLDOWN_S);
-  }
-
   async function run(task: () => Promise<void>) {
     setError("");
     setPending(true);
@@ -67,79 +52,25 @@ export default function RegisterPage() {
     }
   }
 
-  function onSubmitForm(e: React.FormEvent) {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     // เช็คตรงนี้เพราะ backend ไม่รู้จักช่อง "ยืนยันรหัสผ่าน" (เป็นเรื่องของฟอร์มล้วนๆ)
     if (password !== confirm) {
       setError("รหัสผ่านทั้งสองช่องไม่ตรงกัน");
       return;
     }
-    // บอกก่อนส่ง จะได้ไม่ต้องรอ backend — backend ก็เช็คซ้ำอยู่ดี
-    if (!email.trim().toLowerCase().endsWith(`@${STUDENT_EMAIL_DOMAIN}`)) {
-      setError(`ต้องใช้อีเมลนักศึกษา @${STUDENT_EMAIL_DOMAIN} ในการสมัคร`);
-      return;
-    }
-    void run(async () => {
-      await sendCode();
-      setOtp("");
-      setStep("otp");
-    });
-  }
-
-  function onSubmitOtp(e: React.FormEvent) {
-    e.preventDefault();
     void run(async () => {
       // สมัครแล้วได้ token มาเลย ไม่ต้องให้กรอกซ้ำเพื่อเข้าสู่ระบบ
-      await register(name, email, password, otp);
+      await register(name, email, password);
       navigate("/", { replace: true });
     });
-  }
-
-  if (step === "otp") {
-    return (
-      <AuthShell>
-        <AuthBrand
-          tagline={
-            <>
-              เราส่งรหัสยืนยัน 6 หลักไปที่
-              <br />
-              <span className="font-semibold text-ink">{email}</span>
-            </>
-          }
-        />
-        <form onSubmit={onSubmitOtp} className="flex flex-col gap-3">
-          <OtpField value={otp} onChange={setOtp} />
-          {error && <AuthError message={error} />}
-          <AuthSubmit pending={pending} pendingLabel="กำลังสมัคร…">
-            ยืนยันและสมัครสมาชิก
-          </AuthSubmit>
-        </form>
-        <div className="mt-5 flex flex-col gap-3">
-          <ResendOtp
-            secondsLeft={resendIn}
-            pending={pending}
-            onResend={() => void run(sendCode)}
-          />
-          <button
-            type="button"
-            onClick={() => {
-              setError("");
-              setStep("form");
-            }}
-            className="text-center text-xs font-semibold text-ink/55"
-          >
-            ← แก้ไขข้อมูล / เปลี่ยนอีเมล
-          </button>
-        </div>
-      </AuthShell>
-    );
   }
 
   return (
     <AuthShell>
       <AuthBrand tagline="สร้างบัญชีเพื่อเก็บใบเสร็จของคุณไว้ที่เดียว" />
 
-      <form onSubmit={onSubmitForm} className="flex flex-col gap-3">
+      <form onSubmit={onSubmit} className="flex flex-col gap-3">
         <AuthField
           label="ชื่อผู้ใช้"
           autoComplete="username"
@@ -150,11 +81,11 @@ export default function RegisterPage() {
           onChange={(e) => setName(e.target.value)}
         />
         <AuthField
-          label={`อีเมลนักศึกษา (@${STUDENT_EMAIL_DOMAIN})`}
+          label="อีเมล"
           type="email"
           autoComplete="email"
           required
-          placeholder={`yourname@${STUDENT_EMAIL_DOMAIN}`}
+          placeholder="yourname@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -201,7 +132,7 @@ export default function RegisterPage() {
         </AuthCheckbox>
 
         {error && <AuthError message={error} />}
-        <AuthSubmit pending={pending} pendingLabel="กำลังส่งรหัสยืนยัน…">
+        <AuthSubmit pending={pending} pendingLabel="กำลังสมัคร…">
           สมัครสมาชิก
         </AuthSubmit>
       </form>

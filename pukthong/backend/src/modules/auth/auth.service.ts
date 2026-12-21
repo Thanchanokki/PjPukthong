@@ -9,13 +9,11 @@ import { randomUUID } from "node:crypto";
 import { users } from "../../db/client.js";
 import type { UserDoc } from "../../db/models.js";
 import { httpError } from "../../shared/errors.js";
-import {
-  type LoginInput,
-  type RegisterInput,
-  type ResetPasswordInput,
-  type UpdateProfileInput,
-  allowedEmailMessage,
-  isAllowedEmail,
+import type {
+  LoginInput,
+  RegisterInput,
+  ResetPasswordInput,
+  UpdateProfileInput,
 } from "./auth.schema.js";
 import { hashPassword, signToken, verifyPassword } from "./auth.security.js";
 import { loadAvatar, saveAvatar } from "./avatar.storage.js";
@@ -25,31 +23,16 @@ import { consumeOtp, sendOtp } from "./otp.service.js";
 const DUPLICATE_KEY = 11000;
 
 /**
- * ขั้นแรกของการสมัคร: ส่ง OTP ไปที่อีเมล
- *
- * บอกตรงๆ ว่าอีเมลถูกใช้แล้ว (เหมือนที่ register เคยบอกอยู่) ไม่งั้นคนที่มีบัญชีแล้ว
- * จะรอรหัสที่สมัครไม่ได้อยู่ฟรีๆ — ทางที่ถูกของเขาคือ "ลืมรหัสผ่าน"
- */
-export async function requestRegisterOtp(email: string): Promise<void> {
-  if (await users.findOne({ email })) {
-    throw httpError(409, "อีเมลนี้ถูกใช้ไปแล้ว หากลืมรหัสผ่านให้กด \"ลืมรหัสผ่าน\" ที่หน้าเข้าสู่ระบบ");
-  }
-  await sendOtp(email, "register");
-}
-
-/**
  * สมัครสมาชิก — สำเร็จแล้วคืน token มาเลย ไม่ต้องให้ผู้ใช้กรอกรหัสผ่านซ้ำเพื่อล็อกอิน
  * (ของเดิมคืนแค่ข้อมูล user จึงต้องล็อกอินอีกรอบ)
  */
 export async function register(input: RegisterInput) {
-  const { name, email, password, otp } = input;
+  const { name, email, password } = input;
 
   // เช็คก่อนเพื่อให้ได้ข้อความไทยที่ตรงประเด็น ส่วน unique index ด้านล่างคือกันซ้ำจริง
-  // และเช็คก่อนใช้ OTP — ไม่ให้รหัสถูกเผาทิ้งทั้งที่สมัครไม่ได้อยู่แล้ว
   if (await users.findOne({ email })) {
-    throw httpError(409, "อีเมลนี้ถูกใช้ไปแล้ว");
+    throw httpError(409, "อีเมลนี้ถูกใช้ไปแล้ว หากลืมรหัสผ่านให้กด \"ลืมรหัสผ่าน\" ที่หน้าเข้าสู่ระบบ");
   }
-  await consumeOtp(email, "register", otp);
 
   const now = new Date();
   const doc: UserDoc = {
@@ -133,12 +116,6 @@ export async function updateProfile(
   const changes: Partial<UserDoc> = {};
   if (input.name !== undefined) changes.name = input.name;
   if (input.email !== undefined) {
-    // ฟอร์มส่งอีเมลมาทุกครั้งแม้ไม่ได้แก้ — บัญชีเก่าที่ไม่ใช่ kkumail ต้องแก้ชื่อได้ต่อ
-    // จึงบังคับโดเมนเฉพาะตอนเปลี่ยนเป็นอีเมลใหม่
-    const current = await getById(userId);
-    if (input.email !== current.email && !isAllowedEmail(input.email)) {
-      throw httpError(400, allowedEmailMessage());
-    }
     // อีเมลเดิมของตัวเองไม่นับว่าซ้ำ
     if (await users.findOne({ email: input.email, _id: { $ne: userId } })) {
       throw httpError(409, "อีเมลนี้ถูกใช้แล้ว");

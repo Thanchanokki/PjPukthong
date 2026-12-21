@@ -435,9 +435,6 @@ export async function fetchMonthly(
 
 // ---------------------------------------------------------------- auth
 
-/** โดเมนอีเมลนักศึกษาที่ backend เปิดให้สมัคร — ใช้แสดงคำแนะนำเท่านั้น backend เป็นคนตัดสินจริง */
-export const STUDENT_EMAIL_DOMAIN = "kkumail.com";
-
 const postJson = (path: string, body: unknown) =>
   fetch(`${API_BASE}${path}`, {
     method: "POST",
@@ -445,18 +442,12 @@ const postJson = (path: string, body: unknown) =>
     body: JSON.stringify(body),
   });
 
-/** ขั้นแรกของการสมัคร — ส่งรหัส OTP ไปที่อีเมล */
-export async function requestRegisterOtp(email: string): Promise<void> {
-  await handle(await postJson("/api/auth/register/otp", { email }));
-}
-
 export async function registerAccount(
   name: string,
   email: string,
   password: string,
-  otp: string,
 ): Promise<AuthResult> {
-  return handle(await postJson("/api/auth/register", { name, email, password, otp }));
+  return handle(await postJson("/api/auth/register", { name, email, password }));
 }
 
 /** ลืมรหัสผ่าน — backend ตอบสำเร็จเสมอ ไม่บอกว่ามีบัญชีนี้หรือไม่ */
