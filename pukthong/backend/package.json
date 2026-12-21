@@ -11,6 +11,7 @@
     "migrate:merchant-types-v2": "tsx --env-file-if-exists=.env src/scripts/migrate-merchant-types-v2.ts",
     "migrate:merchant-types-v3": "tsx --env-file-if-exists=.env src/scripts/migrate-merchant-types-v3.ts",
     "evaluate": "tsx --env-file-if-exists=.env src/scripts/evaluate-ocr.ts",
+    "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "@types/jsonwebtoken": "^9.0.7",
     "@types/node": "^22.10.2",
     "@types/nodemailer": "^8.0.2",
+    "mongodb-memory-server": "^12.1.0",
     "typescript": "^5.7.2"
   },
   "engines": {
