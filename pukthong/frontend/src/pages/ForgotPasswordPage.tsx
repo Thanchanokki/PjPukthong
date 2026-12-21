@@ -9,7 +9,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { AuthBrand, AuthError, AuthField, AuthShell, AuthSubmit } from "../components/AuthShell";
 import { OtpField, RESEND_COOLDOWN_S, ResendOtp, useCountdown } from "../components/OtpField";
-import { STUDENT_EMAIL_DOMAIN, requestPasswordReset } from "../api";
+import { requestPasswordReset } from "../api";
 import { useAuth } from "../auth";
 
 export default function ForgotPasswordPage() {
@@ -135,7 +135,7 @@ export default function ForgotPasswordPage() {
           type="email"
           autoComplete="email"
           required
-          placeholder={`yourname@${STUDENT_EMAIL_DOMAIN}`}
+          placeholder="yourname@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />

@@ -11,7 +11,6 @@ import { zodMessage } from "../../shared/zod.js";
 import {
   forgotPasswordSchema,
   loginSchema,
-  registerOtpSchema,
   registerSchema,
   resetPasswordSchema,
   updateProfileSchema,
@@ -21,15 +20,6 @@ import { userOut } from "./auth.serializer.js";
 import * as service from "./auth.service.js";
 
 export default async function authController(app: FastifyInstance) {
-  /** ขั้นแรกของการสมัคร — ส่ง OTP ไปที่อีเมลนักศึกษา */
-  app.post("/api/auth/register/otp", async (req) => {
-    const parsed = registerOtpSchema.safeParse(req.body ?? {});
-    if (!parsed.success) throw httpError(422, zodMessage(parsed.error));
-
-    await service.requestRegisterOtp(parsed.data.email);
-    return { ok: true };
-  });
-
   app.post("/api/auth/register", async (req, reply) => {
     const parsed = registerSchema.safeParse(req.body ?? {});
     if (!parsed.success) throw httpError(422, zodMessage(parsed.error));
