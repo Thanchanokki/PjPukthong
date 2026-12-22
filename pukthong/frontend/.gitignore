@@ -12,3 +12,5 @@ uploads/
 
 .DS_Store
 *.code-workspace
+# ที่อยู่ backend ของแอป iOS — ไม่มีความลับ
+!.env.ios
